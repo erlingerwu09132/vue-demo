@@ -2,7 +2,7 @@
   <div class="login-container">
     <h2>用户登录</h2>
     <form class="login-form">
-      <div class="form-item">
+      <div class="form-item"><!--新增文字-->
         <label>用户名：</label>
         <input v-model="username" placeholder="请输入用户名" required>
       </div>
