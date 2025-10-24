@@ -1,25 +1,35 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import LoginView from '../views/LoginView.vue'
+import RegisterView from '../views/RegisterView.vue'
 
+// 定义路由规则（routes 变量）
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    redirect: '/login'
   },
   {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    path: '/login',
+    name: 'Login',
+    component: LoginView
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: RegisterView
+  },
+  {
+    path: '/home',
+    name: 'Home',
+    component: HomeView
   }
 ]
 
+// 创建路由实例时，必须使用 routes 变量（关键！）
 const router = createRouter({
   history: createWebHashHistory(),
-  routes
+  routes: routes// 这里必须显式使用 routes 变量（或简化为 routes）
 })
 
 export default router
